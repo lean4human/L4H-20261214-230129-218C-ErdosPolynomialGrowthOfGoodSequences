@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ac1a6a5f3d5bd5370e55b4bc00bac44b98014aa569d50bc238fa62c0ece7d1f5",
-      "source": {
-        "revision": "19150068952a6ee969aeee1b56706a4baf2d11e5",
-        "path": "README.md",
-        "sha256": "58a1766c4f72cce30813292e26786a6836fe2758f04bc83ce6bb29174dc4462b",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 178, the paragraph beginning “The real problem here is,” first question. The gap bound is equation (3.5) on p. 177.",
-        "prior_credit": "Paul Erdős asked the polynomial-growth question and expected a negative answer. His existence proof used sufficiently fast-growing primes. The polynomial-growth question has no verified answer in the sources examined."
-      },
       "reading": {
         "en": {
           "statement": "Let $a_1<a_2<\\cdots$ enumerate the positive integers divisible by none of the $u_i$. Write $P_0=1$ and $P_t=\\prod_{i=1}^{t}u_i$. For every integer $x\\ge 1$, define $t_x$ by\n\\[\nP_{t_x}\\le x<P_{t_x+1}.\n\\]\nPut $D(u)=\\prod_{i=1}^{\\infty}(1-1/u_i)$, which is positive under the assumptions below. Call $u$ good if for every $\\varepsilon>0$ there is an $X$ such that every integer $x\\ge X$ satisfies\n\\[\n\\max_{a_k<x}(a_{k+1}-a_k)<(1+\\varepsilon)t_xD(u)^{-1}.\n\\]\nThe restriction $a_k<x$ applies to the left endpoint of the gap.\n\nDoes there exist a good sequence $u$ and a positive integer $C$ such that $u_n<n^C$ for all sufficiently large $n$?",
@@ -35,7 +23,43 @@
           "title": "Erdős 关于多项式增长良好序列的存在问题",
           "value": "判定多项式有界的两两互素模数能否使筛余整数的最大间距达到相应的渐近最优界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空前缀乘积为一，等于阈值积时取其前缀长度。筛余集从一开始，间距看左端点严格小于 x。最终条件允许有限初始例外。",
+        "correspondence": {
+          "conclusion": "是否存在同一个良好序列和固定正整数 C，使得 u_n<n^C 对所有充分大的正下标成立。",
+          "correspondence": "一基与零基编号只移动下标。点态严格界等价于有限非空集合的最大间距严格界。证明或否证冻结命题即可回答第一问。",
+          "definitions": "递增的整数模数序列、筛余正整数枚举、前缀乘积门槛 t_x 及筛余密度 D(u) 均与冻结目标中的定义对应。",
+          "hypotheses": "每项模数至少为二，序列严格递增且两两互素，倒数和有限。间距界对每个正 ε 和所有充分大的 x 成立。",
+          "reviewer": "site-review-dWnGd1xBOQ0HATBCUa84V1V6uHPaSxqzmKwYtlhy4-8",
+          "scope": "来源审核涵盖第 178 页的多项式增长问。后续的次指数问在固定上游有正向声明，当前审核按源码核对其范围。",
+          "source_statement": "Er81h 印刷第 178 页 “The real problem here is” 段的第一问，连同第 177 页式（3.4）、（3.3′）、（3.5）和前缀乘积约定。"
+        },
+        "dependencies": "原刊第 177–178 页、保存的第 1101 题索引和固定 Lean 声明。按标准语义核对 Mathlib 的 Nat.nth、自然数 sSup、实数 tprod、Summable 和 Filter.atTop。",
+        "domains": "模数、筛余项、截断 x 和指数属于自然数。误差、倒数、乘积、间距差和上界使用实数。",
+        "evidence": {
+          "audit_sha256": "61ca9ff1200e91ffe4ed4c1b41c6fb4ed95c4bf10ae178bacabe549c16ea6c73",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4dcec1ec8aebd93826c9256c5c1d955eab00dcd2b551458486a803f58dd66dd4"
+        },
+        "nonvacuity": "倒数可求和、模数至少为二、两两互素给出筛余集的正自然密度。对大 x，最大间距的候选集合有限且非空，逆乘积有限正。",
+        "preparer": "site-publication-19150068952a6ee969aeee1b56706a4baf2d11e5",
+        "reviewer": "site-review-dWnGd1xBOQ0HATBCUa84V1V6uHPaSxqzmKwYtlhy4-8",
+        "source_sha256": "58a1766c4f72cce30813292e26786a6836fe2758f04bc83ce6bb29174dc4462b",
+        "target_digest": "ac1a6a5f3d5bd5370e55b4bc00bac44b98014aa569d50bc238fa62c0ece7d1f5"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 178, the paragraph beginning “The real problem here is,” first question. The gap bound is equation (3.5) on p. 177.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős asked the polynomial-growth question and expected a negative answer. His existence proof used sufficiently fast-growing primes. The polynomial-growth question has no verified answer in the sources examined.",
+        "revision": "19150068952a6ee969aeee1b56706a4baf2d11e5",
+        "sha256": "58a1766c4f72cce30813292e26786a6836fe2758f04bc83ce6bb29174dc4462b"
+      },
+      "state": "ready",
+      "target_digest": "ac1a6a5f3d5bd5370e55b4bc00bac44b98014aa569d50bc238fa62c0ece7d1f5"
     }
   }
 }
