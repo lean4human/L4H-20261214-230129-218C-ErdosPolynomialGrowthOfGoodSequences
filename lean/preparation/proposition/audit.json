@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean 从零编号，题面从一编号。模数零不适用于原文的倒数，模数一会使筛余集为空并使乘积为零。",
+      "clause": "moduli",
+      "conclusion": "冻结稿中英文的假设与 Lean 第 10–12 行逐项一致，允许合数模数。",
+      "definitions": "Lean 用 ℕ → ℕ 表示模数，StrictMono 表示严格递增，Nat.Coprime 表示最大公因数为一。",
+      "dependencies": "倒数在 ℝ 中计算，避免自然数除法。Nat.Coprime 与正整数上的互素条件相同。",
+      "hypotheses": "每个模数至少为二，模数两两互素，倒数在实数中可求和。这三项和严格递增均为 Good 的合取项。",
+      "nonvacuity": "Erdős 的快增长素数构造说明这些基础条件可以同时满足，并可产生无限筛余集。",
+      "quantifiers": "递增和下界适用于每个下标。互素条件覆盖所有不同下标。倒数级数涵盖整个无穷序列。",
+      "scope_and_credit": "原刊印刷第 177 页式（3.4）及第 178 页第一问重述了递增、互素和倒数和条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零不会进入筛余序列。纳入符合谓词的每个正整数，避免给枚举过程添加任意截断。",
+      "clause": "sifted-sequence",
+      "conclusion": "由筛余集有正自然密度，Nat.nth 给出题面所指的整个递增正整数序列，后继项总存在。",
+      "definitions": "Nat.nth 枚举所有满足 ∀ i, ¬ (u i ∣ m) 的自然数，Lean 的第零项对应题面的第一项。",
+      "dependencies": "依赖 Mathlib 的 Nat.nth 语义及筛余集的无限性。筛余密度的论证见 density 条。",
+      "hypotheses": "正模数整除零，且均至少为二，所以零必被筛掉，一必保留。互素及倒数可求和保障筛余集为无限集。",
+      "nonvacuity": "由中国剩余定理和可求和的尾部界得出正自然密度，排除有限集合上 Nat.nth 的默认值问题。",
+      "quantifiers": "筛余谓词对所有模数都要求不整除。Nat.nth 对筛余者按自然数顺序逐项编号。",
+      "scope_and_credit": "依据原刊第 177 页式（3.4）之后定义 a₁<a₂<⋯ 的一行，以及固定索引第 1101 题正文。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 x=P_j 时，t x=j。当 1≤x<u₁ 时，t x=0。x=0 在最终量词的尾部之外。",
+      "clause": "product-threshold",
+      "conclusion": "t x 恰满足 P_(t_x)≤x<P_(t_x+1)。首个不超过 x 的边界可取等号，后一项严格大于 x。",
+      "definitions": "Finset.range j 取零基的前 j 个下标，乘积对应 P_j。sSup 取所有 P_j≤x 的 j 的最大值。",
+      "dependencies": "使用自然数上有上界集合的 sSup 及 Finset.range 的空积约定。无需对 t_x 作额外存在性假设。",
+      "hypotheses": "P₀=1，且每个模数至少为二，所以 P_j 严格递增并至少为 2^j，合格下标集有界。",
+      "nonvacuity": "对 x≥1，零总是候选下标，候选集有限非空。x 走向无穷时 t_x 也走向无穷。",
+      "quantifiers": "对每个整数 x≥1 唯一确定 t_x。间距约束的所有下标 k 共用这个给定 x 的 t_x。",
+      "scope_and_credit": "对应原刊第 177 页式（3.4）下方的前缀乘积不等式，也与固定索引的 t_x 完全一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可求和使尾和趋于零。以正整数 1 至 N 计数时，各余项至多剔除 N/uᵢ 个，故可统一控制全筛误差。",
+      "clause": "density",
+      "conclusion": "由 0≤−log(1−z)≤2z 得到乘积收敛到 D(u)>0。有限筛与全筛的比例误差至多为余下倒数之和，故自然密度等于 D(u)。",
+      "definitions": "Lean 在 ℝ 中用 tprod 求 ∏ᵢ(1−1/uᵢ)。间距上界取其倒数，与原刊的逆因子乘积相等。",
+      "dependencies": "有限密度由中国剩余定理得到，无穷乘积与乘积倒数的等价依赖正极限。精确密度由尾项并集界得到。",
+      "hypotheses": "每个 1/uᵢ∈(0,1/2]，且倒数可求和。互素条件使有限前缀筛余比例等于相应的有限乘积。",
+      "nonvacuity": "所有因子为正且对数和收敛，排除零乘积。筛余集由正自然密度而无穷，倒数给出正的间距尺度。",
+      "quantifiers": "无穷乘积对每个模数取一因子，使用同一完整序列。固定 u 后的 D(u) 与 x 和 k 无关。",
+      "scope_and_credit": "原刊第 177 页式（3.3′）和（3.5）给出逆乘积。冻结稿的 D(u) 只是把该常数命名。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a_k=x 时该间距排除。a_k<x≤a_(k+1) 时该间距仍计入。有限小 k 可随 t_x→∞ 纳入最终界。",
+      "clause": "maximal-gaps",
+      "conclusion": "有限非空集合的最大值严格低于上界，当且仅当其每个元素都严格低于上界，这正是 Lean 的逐点条件。",
+      "definitions": "定义里的间距是相邻筛余整数的实数差，界是 (1+ε)t_x 除以筛余密度 D(u)。",
+      "dependencies": "Filter.Eventually 在自然数 atTop 上展开为阈值之后的全称量词。若把原文 x 读为实数，可用 ceil x 保持左端点集合，t 最多增加一，并以较小 ε 吸收该差。",
+      "hypotheses": "筛余集无限且递增。x>1 时，左端点小于 x 的适用下标是一个有限非空集合。",
+      "nonvacuity": "对足够大的 x，左端点为一的首个间距总在比较范围内。严格不等式对涵盖的最后一个间距同样适用。",
+      "quantifiers": "每个实数 ε>0 有一个阈值 X，随后每个整数 x≥X 和每个满足 a_k<x 的 k 都受同一个严格上界约束。",
+      "scope_and_credit": "端点来自原刊第 177 页式（3.3′），上界来自式（3.5）。固定索引正文将两者写成统一的良好序列定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "从足够大的下标开始允许小下标例外，尤其避开 i=1 时 1^C=1 的退化边界。严格不等号在两份陈述中相同。",
+      "clause": "polynomial-growth",
+      "conclusion": "冻结目标的成立给出多项式增长的良好序列，冻结目标的否定则断言不存在这类序列，完整回答印刷第 178 页的第一问。",
+      "definitions": "第 18–19 行把 Good 与最终的 u n < (n+1)^C 合取。零基 n+1 正是题面的正整数下标。",
+      "dependencies": "依赖 Good 和自然数上的 atTop。固定 Formal Conjectures 第 63–67 行用否定和大 O 表示 Erdős 猜测的回答方向。",
+      "hypotheses": "增长界针对同一个满足所有良好序列条件的 u。允许实数指数或常数倍的多项式界也等价，增大整数指数即可吸收常数。",
+      "nonvacuity": "增长条件对已符合 Good 的同一序列有实质限制。原刊证明的快增长素数只给出无限制增长的存在性。",
+      "quantifiers": "先存在一个序列 u 及一个固定的正整数指数 C，再要求对所有充分大的下标成立。指数无需随下标或误差变化。",
+      "scope_and_credit": "原刊第 178 页第一问归 Paul Erdős。固定 hhmm-umr 声明给出次指数存在性，其构造的模数超过每个固定多项式界。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4dcec1ec8aebd93826c9256c5c1d955eab00dcd2b551458486a803f58dd66dd4",
+  "repository": "lean4human/L4H-20261214-230129-218C-ErdosPolynomialGrowthOfGoodSequences",
+  "reviewer_operation": "site-review-dWnGd1xBOQ0HATBCUa84V1V6uHPaSxqzmKwYtlhy4-8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 178 页第一问同时要求式（3.5）的良好性和 u_i<i^C。第 177 页式（3.3′）确定最大间距按左端点取，且 t_x 由同一个 x 的前缀乘积决定。模数界与倒数可求和使乘积为正，有限 CRT 筛与尾和界给出正自然密度，保证筛余序列无穷。固定目标完整表达这一存在性，其否定表达任何良好序列都没有该增长界。原刊快增长构造和固定上游次指数证明均未给出第一问的完整解答。",
+  "source_digest": "58a1766c4f72cce30813292e26786a6836fe2758f04bc83ce6bb29174dc4462b",
+  "target_id": "proposition"
+}
